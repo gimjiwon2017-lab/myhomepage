@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>식사 랜덤 뽑기</title>
+    <link rel="stylesheet" href="momonga.css">
+</head>
+<body>
+    <header>
+        <h1>김지원의 식사 랜덤 뽑기</h1>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <main class="container">
+        <section>
+            <h2>식사 랜덤 뽑기</h2>
+
+            <script>
+                let inputString = prompt(
+                    "콤마(,)로 구분된 항목을 입력하세요.",
+                    "짜장면,짬뽕,제육볶음"
+                );
+
+                if (!inputString) {
+                    document.write("뽑기를 취소했습니다.");
+                }
+                else {
+                    let items = inputString.split(',');
+
+                    let index = Math.floor(Math.random() * items.length);
+
+                    let choice = items[index];
+
+                    choice = choice.trim();
+
+                    document.write("뽑기 결과: " + choice);
+                }
+            </script>
+        </section>
+    </main>
+
+    <footer>
+        <small>&copy; <span id="year"></span> 김지원</small>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
