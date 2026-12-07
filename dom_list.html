@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>댓글 추가/삭제 프로그램</title>
+    <link rel="stylesheet" href="momonga.css">
+</head>
+<body>
+    <header>
+        <h1>김지원의 댓글 추가/삭제 프로그램</h1>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <main class="container">
+        <section>
+            <h2>댓글 추가/삭제 프로그램</h2>
+            <p>추가된 댓글을 클릭하면 삭제됩니다.</p>
+
+            <h3>댓글 목록</h3>
+            <ul id="commentList"></ul>
+
+            <script>
+                var inputStr = prompt("댓글 내용을 입력하세요.");
+
+                if (inputStr != null) {
+                    // 1. 부모 요소(ul) 찾기
+                    var parent = document.getElementById("commentList");
+
+                    // 2. 새로운 요소(li) 생성 및 내용 채우기
+                    var newLi = document.createElement("li");
+                    newLi.innerHTML = inputStr;
+
+                    // 3. 클릭 시 삭제되는 이벤트 리스너 등록
+                    newLi.onclick = function() {
+                        var p = this.parentElement;
+                        p.removeChild(this);
+                    };
+
+                    // 4. 부모 요소에 갖다 붙이기
+                    parent.appendChild(newLi);
+                }
+            </script>
+        </section>
+    </main>
+
+    <footer>
+        <small>&copy; <span id="year"></span> 김지원</small>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
