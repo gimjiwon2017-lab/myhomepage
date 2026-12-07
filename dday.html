@@ -17,7 +17,6 @@
         <a href="about.html">About</a>
         <a href="portfolio.html">Portfolio</a>
         <a href="contact.html">Contact</a>
-        <a href="dday.html">D-Day</a>
     </nav>
 
     <main class="container">
@@ -42,18 +41,18 @@
 
                     let targetDate = new Date(year, month - 1, day);
 
-                    let diff = targetDate.getTime() - now.getTime();
+                    let diffMs = targetDate.getTime() - now.getTime();
 
-                    let days = Math.ceil(Math.abs(diff) / (1000 * 60 * 60 * 24));
+                    let diffDay = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
 
-                    if (diff > 0) {
-                        document.write("D-" + days);
+                    if (diffDay > 0) {
+                        document.write("D-" + diffDay);
                     }
-                    else if (diff < 0) {
-                        document.write("D+" + days);
+                    else if (diffDay < 0) {
+                        document.write("D+" + Math.abs(diffDay));
                     }
                     else {
-                        document.write("D-Day");
+                        document.write("D-Day 입니다!");
                     }
                 }
             </script>
