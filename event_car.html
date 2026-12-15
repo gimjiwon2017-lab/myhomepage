@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>키보드 자동차</title>
+    <link rel="stylesheet" href="momonga.css">
+
+    <style>
+        body {
+            border: 5px solid red;
+            height: 100vh;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        #car {
+            position: absolute;
+            left: 100px;
+            top: 100px;
+            width: 80px;
+            height: 40px;
+            background: violet;
+            z-index: 10;
+        }
+    </style>
+
+    <script>
+        var x = 100, y = 100;
+        var step = 10;
+        var borderWidth = 5;
+
+        window.onload = function() {
+            var car = document.getElementById("car");
+
+            function updatePosition() {
+                // 화면의 왼쪽과 위쪽 경계 확인
+                if (x < borderWidth) {
+                    x = borderWidth;
+                }
+
+                if (y < borderWidth) {
+                    y = borderWidth;
+                }
+
+                // 화면의 오른쪽과 아래쪽 경계 확인
+                var maxX = window.innerWidth
+                           - car.offsetWidth - borderWidth;
+
+                var maxY = window.innerHeight
+                           - car.offsetHeight - borderWidth;
+
+                if (x > maxX) {
+                    x = maxX;
+                }
+
+                if (y > maxY) {
+                    y = maxY;
+                }
+
+                // 변경된 좌표를 자동차에 반영
+                car.style.left = x + "px";
+                car.style.top = y + "px";
+            }
+
+            window.onkeydown = function(e) {
+                // 37: Left, 38: Up, 39: Right, 40: Down
+                switch (e.keyCode) {
+                    case 37:
+                        x -= step;
+                        break;
+
+                    case 38:
+                        y -= step;
+                        break;
+
+                    case 39:
+                        x += step;
+                        break;
+
+                    case 40:
+                        y += step;
+                        break;
+
+                    default:
+                        return;
+                }
+
+                // 방향키의 기본 스크롤 동작 방지
+                e.preventDefault();
+
+                updatePosition();
+            };
+
+            window.onresize = function() {
+                updatePosition();
+            };
+
+            updatePosition();
+        };
+    </script>
+</head>
+<body>
+    <header>
+        <h1>김지원의 키보드 자동차</h1>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <main class="container">
+        <section>
+            <h2>키보드 자동차</h2>
+            <p>키보드 방향키(← ↑ → ↓)로 자동차를 움직여 보세요!</p>
+            <p>자동차는 빨간색 경계선 밖으로 나갈 수 없습니다.</p>
+        </section>
+    </main>
+
+    <div id="car"></div>
+
+    <footer>
+        <small>&copy; <span id="year"></span> 김지원</small>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
