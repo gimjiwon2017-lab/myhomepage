@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스마트 피자 주문서</title>
+    <link rel="stylesheet" href="momonga.css">
+
+    <style>
+        #menu_box div {
+            margin: 15px 0;
+        }
+
+        .menu-qty {
+            width: 60px;
+        }
+
+        input[type="text"] {
+            padding: 8px;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+    </style>
+
+    <script>
+        function recalc() {
+            var total = 0;
+            var checks = document.getElementsByClassName("menu-check");
+            var qtys = document.getElementsByClassName("menu-qty");
+
+            for (var i = 0; i < checks.length; i++) {
+                if (checks[i].checked) {
+                    var price = parseInt(checks[i].value);
+                    var quantity = parseInt(qtys[i].value);
+
+                    if (isNaN(quantity) || quantity < 1) {
+                        quantity = 1;
+                    }
+
+                    total += price * quantity;
+                }
+            }
+
+            document.getElementById("total").value = total;
+        }
+
+        function checkAddress(obj) {
+            if (obj.value.trim() == "") {
+                alert("배달 주소를 입력해주세요.");
+                obj.focus();
+            }
+        }
+
+        function validate(e) {
+            recalc();
+
+            var total = parseInt(document.getElementById("total").value);
+            var address = document.getElementById("address");
+
+            if (total == 0) {
+                alert("메뉴를 선택해주세요.");
+            }
+            else if (address.value.trim() == "") {
+                alert("배달 주소를 입력해주세요.");
+                address.focus();
+            }
+            else {
+                alert("주문 완료! 총액: " + total + "원");
+            }
+
+            e.preventDefault();
+            return false;
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>김지원의 스마트 피자 주문서</h1>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <main class="container">
+        <section>
+            <h2>스마트 피자 주문서</h2>
+
+            <form onsubmit="return validate(event)">
+                <div id="menu_box">
+                    <h4>[메뉴 선택]</h4>
+
+                    <div>
+                        <input type="checkbox" class="menu-check"
+                               value="15000" onchange="recalc()">
+                        콤비네이션 피자 (15,000원)
+
+                        <input type="number" class="menu-qty"
+                               value="1" min="1"
+                               onchange="recalc()" onkeyup="recalc()"> 개
+                    </div>
+
+                    <div>
+                        <input type="checkbox" class="menu-check"
+                               value="18000" onchange="recalc()">
+                        불고기 피자 (18,000원)
+
+                        <input type="number" class="menu-qty"
+                               value="1" min="1"
+                               onchange="recalc()" onkeyup="recalc()"> 개
+                    </div>
+
+                    <div>
+                        <input type="checkbox" class="menu-check"
+                               value="12000" onchange="recalc()">
+                        치즈 피자 (12,000원)
+
+                        <input type="number" class="menu-qty"
+                               value="1" min="1"
+                               onchange="recalc()" onkeyup="recalc()"> 개
+                    </div>
+                </div>
+
+                <hr>
+
+                <p>
+                    총 합계:
+                    <input type="text" id="total" value="0" readonly> 원
+                </p>
+
+                <p>
+                    배달 주소:
+                    <input type="text" id="address"
+                           onblur="checkAddress(this)">
+                </p>
+
+                <button type="submit">주문하기</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <small>&copy; <span id="year"></span> 김지원</small>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
